@@ -1,0 +1,64 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Python Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# Python Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ===== TypeScript/Node.js =====
+node_modules/
+
+# Build output
+dist/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ===== Environment variables =====
+.env
+.env.local
+.env.production
+.env.example
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Data =====
+data/vectorstore/
+PythonPart/data/vectorstore/
+TypescriptPart/data/vectorstore/

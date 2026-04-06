@@ -1,0 +1,61 @@
+[build-system]
+# 使用 hatchling 作为构建后端（官方推荐）
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "python-part-langchain-app"
+version = "0.1.0"
+description = "基于 LangChain 的 AI 应用"
+authors = [
+    { name = "Your Name", email = "you@example.com" }
+]
+license = { text = "MIT" }
+readme = "README.md"
+# Python 版本要求
+requires-python = ">=3.11.8,<3.12"  
+dependencies = [
+    # 核心框架
+    "langchain>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langgraph>=1.0.0",
+    # 模型集成
+    "langchain-ollama>=0.3.0",
+    "langchain-anthropic>=0.3.0",
+    # 文本处理
+    "langchain-text-splitters>=0.3.0",
+    # 部署
+    "langserve[all]>=0.3.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    # 向量数据库
+    "chromadb>=0.5.0",
+    # 工具
+    "tavily-python>=0.5.0",
+    # 可观测性
+    "langsmith>=0.2.0",
+    # 环境变量
+    "python-dotenv>=1.0.0",
+    "langchain-openai>=1.1.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+    "watchfiles>=0.24.0",
+]
+
+# 指定包的位置
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.uv]
+# 1. 固定虚拟环境使用的 Python 版本（必须已通过 pyenv 安装）
+python-version = "3.11.8"
+
+# 3. 自动检测并使用 pyenv 的 Python（非常重要）
+pyenv-compatible = true
+
