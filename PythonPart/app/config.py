@@ -15,6 +15,7 @@ class Config:
     # LLM 配置
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
     ANTHROPIC_API_KEY: str = os.getenv("ANTTHROPIC_API_KEY", "")
+    GOOGLE_API_KEY: str = os.getenv("GOOGLE_API_KEY", "")
     HunYuan_API_KEY: str = os.getenv("HunYuan_API_KEY", "")
     HunYuan_API_BASE_URL: str = os.getenv("HunYuan_API_BASE_URL", "")
     HunYuan_API_MODEL: str = os.getenv("HunYuan_API_MODEL", "hunyuan-lite")

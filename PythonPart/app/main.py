@@ -1,16 +1,11 @@
 from app.config import config
+from app.utils.model import get_model
 
 def run_simple_chat_msg():
     import time
-    from langchain_openai import ChatOpenAI
     from langchain_core.messages import HumanMessage
 
-    llm = ChatOpenAI(
-        model=config.HunYuan_API_MODEL,
-        api_key=config.HunYuan_API_KEY,
-        base_url=config.HunYuan_API_BASE_URL,
-        temperature=config.DEFAULT_TEMPERATURE,
-    )
+    llm = get_model("hunyuan", {})
 
     start_time = time.time()
     response = llm.invoke([HumanMessage(content="什么是 大模型RAG？")])
@@ -119,13 +114,12 @@ def run_api_server():
     uvicorn.run(app, host="0.0.0.0", port=config.APP_PORT)
 
 
-
-if __name__ == "__main__":
+def run_app_mode():
     import sys
 
     # 通过命令行参数选择运行模式
     mode = sys.argv[1] if len(sys.argv) > 1 else "chat"
-
+    
     match mode:
         case "msg":
             run_simple_chat_msg()
@@ -141,5 +135,10 @@ if __name__ == "__main__":
         case _:
             print(f"未知模式: {mode}")
             print("可用模式: chat | stream | async | api")
+
+
+if __name__ == "__main__":
+    run_app_mode()
+    
 
     

@@ -8,23 +8,15 @@
  *   npm run build && npm start  # 编译后运行
  */
 import dotenv from "dotenv";
+import { getModel } from "./utils/model.js";
+import { ChatOpenAI } from "@langchain/openai";
+import { ChatOllama } from "@langchain/ollama";
 
 // 加载环境变量
 dotenv.config();
 
 async function runSimpleHunYuan() {
-  const { ChatOpenAI } = await import("@langchain/openai");
-  const llm = new ChatOpenAI({
-    // openAIApiKey: process.env.HunYuan_API_KEY,
-    model: process.env.HunYuan_API_MODEL || "hunyuan-lite",
-    temperature: parseFloat(process.env.DEFAULT_TEMPERATURE || "0.7"),
-    configuration: {
-      baseURL: process.env.HunYuan_API_BASE_URL,
-      headers: {
-        "Authorization": `Bearer ${process.env.HunYuan_API_KEY}`,
-      },
-    } as any,
-  });
+  const llm = getModel("hunyuan") as ChatOpenAI;
   const startTime = Date.now();
   const result = await llm.invoke("你好，请介绍一下 LangChain");
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
@@ -34,14 +26,10 @@ async function runSimpleHunYuan() {
 
 // ===== 模式一：简单对话 =====
 async function runSimpleChat() {
-  const { ChatOllama } = await import("@langchain/ollama");
   const { ChatPromptTemplate } = await import("@langchain/core/prompts");
   const { StringOutputParser } = await import("@langchain/core/output_parsers");
 
-  const llm = new ChatOllama({ 
-    model: process.env.OLLAMA_MODEL, 
-    temperature: parseFloat(process.env.DEFAULT_TEMPERATURE || "0.7") 
-  });
+  const llm = getModel("hunyuan") as ChatOpenAI;
 
   const chain = ChatPromptTemplate.fromMessages([
     ["system", "你是一个友好的 AI 助手。"],
@@ -56,12 +44,7 @@ async function runSimpleChat() {
 
 // ===== 模式二：流式对话 =====
 async function runStreamingChat() {
-  const { ChatOllama } = await import("@langchain/ollama");
-
-  const llm = new ChatOllama({ 
-    model: process.env.OLLAMA_MODEL, 
-    temperature: parseFloat(process.env.DEFAULT_TEMPERATURE || "0.7") 
-  });
+  const llm = getModel("hunyuan") as ChatOpenAI;
 
   process.stdout.write("🤖 AI: ");
   const stream = await llm.stream("请写一首关于编程的短诗");
@@ -86,8 +69,8 @@ const mode = process.argv[2] || "chat";
 
 switch (mode) {
   case "chat":
-    // runSimpleChat().catch(console.error);
-    runSimpleHunYuan().catch(console.error);
+    runSimpleChat().catch(console.error);
+    // runSimpleHunYuan().catch(console.error);
     break;
   case "stream":
     runStreamingChat().catch(console.error);

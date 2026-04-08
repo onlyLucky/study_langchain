@@ -23,6 +23,7 @@ dependencies = [
     # 模型集成
     "langchain-ollama>=0.3.0",
     "langchain-anthropic>=0.3.0",
+    "langchain-google-genai>=2.0.0",
     # 文本处理
     "langchain-text-splitters>=0.3.0",
     # 部署
@@ -31,6 +32,7 @@ dependencies = [
     "uvicorn>=0.32.0",
     # 向量数据库
     "chromadb>=0.5.0",
+    "langchain-chroma>=0.2.0",
     # 工具
     "tavily-python>=0.5.0",
     # 可观测性

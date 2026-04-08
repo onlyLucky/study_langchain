@@ -8,14 +8,16 @@ export interface AppConfig {
     baseUrl: string;
     model: string;
     embeddingModel: string;
-    temperature: number;
   };
+  temperature: number;
   openaiApiKey: string;
   anthropicApiKey: string;
   googleApiKey: string;
-  hunYuanApiKey: string;
-  hunYuanApiBaseUrl: string;
-  hunYuanApiModel: string;
+  HunYuan: {
+    apiKey: string;
+    baseUrl: string;
+    model: string;
+  };
   chroma: {
     host: string;
     port: number;
@@ -37,15 +39,17 @@ export const config: AppConfig = {
   ollama: {
     baseUrl: process.env.OLLAMA_BASE_URL ?? "http://localhost:11434",
     model: process.env.OLLAMA_MODEL ?? "llama3.1",
-    embeddingModel: process.env.OLLAMA_EMBEDDING_MODEL ?? "nomic-embed-text",
-    temperature: parseFloat(process.env.DEFAULT_TEMPERATURE ?? "0.7"),
+    embeddingModel: process.env.OLLAMA_EMBEDDING_MODEL ?? "nomic-embed-text"
   },
+  HunYuan: {
+    apiKey: process.env.HunYuan_API_KEY ?? "",
+    baseUrl: process.env.HunYuan_API_BASE_URL ?? "",
+    model: process.env.HunYuan_API_MODEL ?? "",
+  },
+  temperature: parseFloat(process.env.DEFAULT_TEMPERATURE ?? "0.7"),
   openaiApiKey: process.env.OPENAI_API_KEY ?? "",
   anthropicApiKey: process.env.ANTHROPIC_API_KEY ?? "",
   googleApiKey: process.env.GOOGLE_API_KEY ?? "",
-  hunYuanApiKey: process.env.HunYuan_API_KEY ?? "",
-  hunYuanApiBaseUrl: process.env.HunYuan_API_BASE_URL ?? "",
-  hunYuanApiModel: process.env.HunYuan_API_MODEL ?? "",
   chroma: {
     host: process.env.CHROMA_HOST ?? "localhost",
     port: parseInt(process.env.CHROMA_PORT ?? "8000", 10),

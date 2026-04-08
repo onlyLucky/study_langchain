@@ -2,6 +2,8 @@
 import express, { Express } from "express";
 import cors from "cors";
 import { ChatOllama } from "@langchain/ollama";
+import { ChatOpenAI } from "@langchain/openai";
+import { getModel } from "./utils/model.js";
 
 export async function createApiServer(): Promise<{ app: Express; port: number }> {
   const app = express();
@@ -18,10 +20,10 @@ export async function createApiServer(): Promise<{ app: Express; port: number }>
     try {
       const { message, system_prompt } = req.body;
 
-      const llm = new ChatOllama({ model: "qwen3:8b", temperature: 0.7 });
+      const llm = getModel("hunyuan",{temperature: 0.7}) as ChatOpenAI;
       const response = await llm.invoke([
         ["system", system_prompt ?? "你是一个友好的 AI 助手。"],
-        ["human", message],
+        ["human", message ?? "你好"],
       ]);
 
       res.json({ content: response.content });
@@ -39,7 +41,7 @@ export async function createApiServer(): Promise<{ app: Express; port: number }>
       res.setHeader("Cache-Control", "no-cache");
       res.setHeader("Connection", "keep-alive");
 
-      const llm = new ChatOllama({ model: "qwen3:8b", temperature: 0.7 });
+      const llm = getModel("hunyuan",{temperature: 0.7}) as ChatOpenAI;
       const stream = await llm.stream(message);
 
       for await (const chunk of stream) {
