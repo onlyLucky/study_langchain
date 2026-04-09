@@ -7,7 +7,7 @@ import { config } from "../config.js";
 export function createRagChain(retriever?: unknown) {
   const llm = new ChatOllama({
     model: config.ollama.model,
-    temperature: config.ollama.temperature,
+    temperature: config.temperature,
     baseUrl: config.ollama.baseUrl,
   });
 

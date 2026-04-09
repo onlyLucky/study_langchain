@@ -11,6 +11,7 @@ import dotenv from "dotenv";
 import { getModel } from "./utils/model.js";
 import { ChatOpenAI } from "@langchain/openai";
 import { ChatOllama } from "@langchain/ollama";
+import { createChatChain } from "./chains/index.js";
 
 // 加载环境变量
 dotenv.config();
@@ -64,22 +65,39 @@ async function runApiServer() {
   });
 }
 
-// ===== 主入口 =====
-const mode = process.argv[2] || "chat";
+// 模式选择
+function modeToRun() {
+  const mode = process.argv[2] || "chat";
 
-switch (mode) {
-  case "chat":
-    runSimpleChat().catch(console.error);
-    // runSimpleHunYuan().catch(console.error);
-    break;
-  case "stream":
-    runStreamingChat().catch(console.error);
-    break;
-  case "api":
-    runApiServer().catch(console.error);
-    break;
-  default:
-    console.log(`未知模式: ${mode}`);
-    console.log("可用模式: chat | stream | api");
-    process.exit(1);
+  switch (mode) {
+    case "chat":
+      runSimpleChat().catch(console.error);
+      // runSimpleHunYuan().catch(console.error);
+      break;
+    case "stream":
+      runStreamingChat().catch(console.error);
+      break;
+    case "api":
+      runApiServer().catch(console.error);
+      break;
+    default:
+      console.log(`未知模式: ${mode}`);
+      console.log("可用模式: chat | stream | api");
+      process.exit(1);
+  }
 }
+
+// ===== 主入口 =====
+function main() {
+  const startTime = Date.now();
+  // =================================
+  // modeToRun();
+  createChatChain();
+  
+  // =================================
+  const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
+  console.log(`\n⏱️ 响应时长: ${elapsed} 秒`);
+}
+
+main();
+
